@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>日本历代全史</title>
+<meta name="theme-color" content="#bc002d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="日本史">
 <meta name="claude:search" content="一个中英文双语的日本通史网页，从绳文时代到令和，分为时代、天皇与将军、首相、人物、法令改革、大事、历史故事、人物关系图、古今地图和中国与世界对照等栏目。弹窗里可以在页面内阅读维基百科摘要和图片、观看相关的 YouTube 讲解视频。明亮的红白配色，适合手机阅读，类似日本历史年表、天皇世系表和历史故事集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -332,5 +339,10 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-si
 <script src="en-3.js"></script>
 <script src="en-4.js"></script>
 <script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/i.test(location.hostname)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
